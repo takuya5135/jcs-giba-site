@@ -24,6 +24,7 @@ export type TeitenRow = {
   前月値: number | null;
   前年値: number | null;
   出典: string;
+  推移?: [string, number][]; // 月次の系列（2023-01〜「月」）。行をタップするとグラフで開く
 };
 
 export const ym = (m: string) => `${m.slice(0, 4)}年${Number(m.slice(5, 7))}月`;

@@ -1,3 +1,6 @@
+'use client';
+
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { TeitenRow, teitenChange, signed, ym, ymEn } from '@/tsushin/calc';
 import { Lang } from '@/tsushin/i18n';
 
@@ -74,6 +77,73 @@ const EN: Record<string, string> = {
   トン: 't',
   '2020年=100': '2020=100',
 };
+const HINT = {
+  ja: '項目をタップすると、2023年からの推移が開きます。',
+  zh: '点击项目，可展开2023年以来的走势图。',
+  en: 'Tap an item to see its trend since 2023.',
+};
+const MONTH = {
+  ja: ['1月', '', '3月', '', '5月', '', '7月', '', '9月', '', '11月', ''],
+  zh: ['1月', '', '3月', '', '5月', '', '7月', '', '9月', '', '11月', ''],
+  en: ['Jan', '', 'Mar', '', 'May', '', 'Jul', '', 'Sep', '', 'Nov', ''],
+};
+const YEAR_COLOR: Record<string, string> = { '2023': '#C9D1DE', '2024': '#9AA8BF', '2025': '#4E6A95', '2026': '#F09A26', '2027': '#C8661A' };
+
+// 年ごとに1本の線（横軸は1〜12月）。今年はオレンジで太く、過去の年は薄く
+function TrendChart(props: { series: [string, number][]; lang: Lang }) {
+  // 実際の表示幅に合わせて描く（スマホでも文字が小さくならないように）
+  const ref = useRef<HTMLDivElement>(null);
+  const [w, setW] = useState(0);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const ro = new ResizeObserver(() => setW(el.clientWidth)); ro.observe(el); setW(el.clientWidth);
+    return () => ro.disconnect();
+  }, []);
+  return <div ref={ref} className="w-full">{w > 0 && <TrendSvg {...props} W={w} />}</div>;
+}
+
+function TrendSvg({ series, lang, W }: { series: [string, number][]; lang: Lang; W: number }) {
+  const years = Array.from(new Set(series.map((s) => s[0].slice(0, 4))));
+  const vals = series.map((s) => s[1]);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+  const H = W < 480 ? 170 : 210, L = 44, R = 44, T = 10, B = 24;
+  const x = (m: number) => L + ((m - 1) / 11) * (W - L - R);
+  const y = (v: number) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const fmt = (v: number) => (Math.abs(hi) >= 1000 ? Math.round(v).toLocaleString('ja-JP') : v.toLocaleString('ja-JP', { maximumFractionDigits: 1 }));
+  const ticks = [lo + pad, (lo + hi) / 2, hi - pad];
+  const last = years[years.length - 1];
+  // 右端の年ラベルが重ならないように、上から順に12px以上あける
+  const ends = years
+    .map((yr) => { const p = series.filter((s) => s[0].startsWith(yr)); const e = p[p.length - 1]; return { yr, y: y(e[1]), x: x(Number(e[0].slice(5, 7))) }; })
+    .sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 12) ends[i].y = ends[i - 1].y + 12;
+  const labelY = Object.fromEntries(ends.map((e) => [e.yr, e.y]));
+  return (
+    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img">
+      {ticks.map((t, i) => (
+        <g key={i}>
+          <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="#E5E7EB" />
+          <text x={L - 6} y={y(t) + 4} textAnchor="end" fontSize="11" fill="#6B7280">{fmt(t)}</text>
+        </g>
+      ))}
+      {MONTH[lang].map((m, i) => m && <text key={i} x={x(i + 1)} y={H - 6} textAnchor="middle" fontSize="11" fill="#6B7280">{m}</text>)}
+      {years.map((yr) => {
+        const pts = series.filter((s) => s[0].startsWith(yr)).map((s) => [x(Number(s[0].slice(5, 7))), y(s[1])] as const);
+        const isLast = yr === last;
+        const end = pts[pts.length - 1];
+        return (
+          <g key={yr}>
+            <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke={YEAR_COLOR[yr] ?? '#9AA8BF'} strokeWidth={isLast ? 3 : 1.8} strokeLinejoin="round" />
+            {isLast && end && <circle cx={end[0]} cy={end[1]} r={4} fill={YEAR_COLOR[yr] ?? '#F09A26'} />}
+            {end && <text x={W - R + 6} y={labelY[yr] + 4} fontSize="11" fontWeight={isLast ? 700 : 400} fill={YEAR_COLOR[yr] ?? '#6B7280'}>{yr}</text>}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 const HEAD = {
   ja: ['項目', '最新', '単位', '月', '前月比', '前年比'],
   zh: ['项目', '最新', '单位', '月份', '环比', '同比'],
@@ -95,10 +165,14 @@ const fmtVal = (r: TeitenRow) =>
 
 export default function TeitenTable({ rows, lang = 'ja' }: { rows: TeitenRow[]; lang?: Lang }) {
   const t = (v: string) => (lang === 'zh' ? ZH[v] ?? v : lang === 'en' ? EN[v] ?? v : v);
+  const [open, setOpen] = useState<string | null>(null);
+  const hasTrend = rows.some((r) => r.推移 && r.推移.length > 1);
   const h = HEAD[lang];
   const groups: string[] = [];
   rows.forEach((r) => !groups.includes(r.分類) && groups.push(r.分類));
   return (
+    <div>
+    {hasTrend && <p className="mb-2 text-xs text-slate-500">{HINT[lang]}</p>}
     <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
       <table className="w-full min-w-[560px] text-sm">
         <thead>
@@ -122,9 +196,20 @@ export default function TeitenTable({ rows, lang = 'ja' }: { rows: TeitenRow[]; 
               .filter((r) => r.分類 === g)
               .map((r) => {
                 const c = teitenChange(r);
+                const key = r.分類 + r.項目;
+                const can = !!(r.推移 && r.推移.length > 1);
+                const isOpen = open === key;
                 return (
-                  <tr key={r.項目} className="border-t border-slate-100">
-                    <td className="px-3 py-2 text-slate-700">{t(r.項目)}</td>
+                  <Fragment key={key}>
+                  <tr
+                    className={`border-t border-slate-100 ${can ? 'cursor-pointer hover:bg-slate-50' : ''} ${isOpen ? 'bg-slate-50' : ''}`}
+                    onClick={can ? () => setOpen(isOpen ? null : key) : undefined}
+                    aria-expanded={can ? isOpen : undefined}
+                  >
+                    <td className="px-3 py-2 text-slate-700">
+                      {can && <span className={`mr-1 inline-block text-[10px] text-slate-400 transition-transform ${isOpen ? 'rotate-90' : ''}`}>▶</span>}
+                      {t(r.項目)}
+                    </td>
                     <td className="px-3 py-2 text-right font-semibold tabular-nums text-[#0B2046]">{fmtVal(r)}</td>
                     <td className="px-3 py-2 text-xs text-slate-500">{t(r.単位)}</td>
                     <td className="px-3 py-2 text-xs text-slate-500 whitespace-nowrap">{lang === 'en' ? ymEn(r.月) : ym(r.月)}</td>
@@ -135,11 +220,24 @@ export default function TeitenTable({ rows, lang = 'ja' }: { rows: TeitenRow[]; 
                       <Chg v={c.yoy} isPct={c.isPct} />
                     </td>
                   </tr>
+                  {isOpen && r.推移 && (
+                    <tr className="bg-slate-50">
+                      <td colSpan={6} className="px-3 pb-3 pt-1">
+                        {/* 表が横にスクロールしても、グラフは画面の幅に収める */}
+                        <div className="sticky left-3" style={{ width: 'min(100%, calc(100vw - 56px))' }}>
+                          <div className="text-xs text-slate-500">{t(r.項目)}（{t(r.単位)}）</div>
+                          <TrendChart series={r.推移} lang={lang} />
+                        </div>
+                      </td>
+                    </tr>
+                  )}
+                  </Fragment>
                 );
               })}
           </tbody>
         ))}
       </table>
+    </div>
     </div>
   );
 }
