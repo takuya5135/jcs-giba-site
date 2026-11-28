@@ -119,8 +119,33 @@ function TrendSvg({ series, lang, W }: { series: [string, number][]; lang: Lang;
     .sort((a, b) => a.y - b.y);
   for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 12) ends[i].y = ends[i - 1].y + 12;
   const labelY = Object.fromEntries(ends.map((e) => [e.yr, e.y]));
+  // カーソル（指）の位置にいちばん近い月の値を、年ごとに表示する
+  const [hm, setHm] = useState<number | null>(null);
+  const touched = useRef(0); // スマホで指を離したあとに来る「マウスが外れた」合図では消さない
+  const pick = (clientX: number, el: SVGSVGElement) => {
+    const r = el.getBoundingClientRect();
+    const px = clientX - r.left;
+    const m = Math.round(((px - L) / (W - L - R)) * 11) + 1;
+    setHm(Math.min(12, Math.max(1, m)));
+  };
+  const at = (yr: string, m: number) => series.find((s) => s[0] === `${yr}-${String(m).padStart(2, '0')}`)?.[1];
+  const hv = hm ? years.map((yr) => ({ yr, v: at(yr, hm) })).filter((d) => d.v != null).reverse() : [];
+  const MON_FULL = lang === 'en' ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] : Array.from({ length: 12 }, (_, i) => `${i + 1}月`);
+  const tipW = 112, tipH = 18 + hv.length * 16;
+  const tipX = hm ? (x(hm) + 10 + tipW > W - 4 ? x(hm) - 10 - tipW : x(hm) + 10) : 0;
   return (
-    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img">
+    <svg
+      width={W}
+      height={H}
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      style={{ touchAction: 'pan-y' }}
+      onMouseMove={(e) => { if (Date.now() - touched.current > 800) pick(e.clientX, e.currentTarget); }}
+      onMouseLeave={() => { if (Date.now() - touched.current > 800) setHm(null); }}
+      onTouchStart={(e) => { touched.current = Date.now(); pick(e.touches[0].clientX, e.currentTarget); }}
+      onTouchMove={(e) => { touched.current = Date.now(); pick(e.touches[0].clientX, e.currentTarget); }}
+      onClick={(e) => e.stopPropagation()}
+    >
       {ticks.map((t, i) => (
         <g key={i}>
           <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="#E5E7EB" />
@@ -140,6 +165,19 @@ function TrendSvg({ series, lang, W }: { series: [string, number][]; lang: Lang;
           </g>
         );
       })}
+      {hm && hv.length > 0 && (
+        <g pointerEvents="none">
+          <line x1={x(hm)} x2={x(hm)} y1={T} y2={H - B} stroke="#94A3B8" strokeDasharray="3 3" />
+          {hv.map((d) => <circle key={d.yr} cx={x(hm)} cy={y(d.v as number)} r={3.5} fill="#fff" stroke={YEAR_COLOR[d.yr] ?? '#6B7280'} strokeWidth={2} />)}
+          <rect x={tipX} y={T} width={tipW} height={tipH} rx={6} fill="#fff" stroke="#CBD5E1" />
+          <text x={tipX + 8} y={T + 14} fontSize="11" fontWeight={700} fill="#0B2046">{MON_FULL[hm - 1]}</text>
+          {hv.map((d, i) => (
+            <text key={d.yr} x={tipX + 8} y={T + 30 + i * 16} fontSize="11" fill={d.yr === '2023' ? '#7C889C' : YEAR_COLOR[d.yr] ?? '#6B7280'} fontWeight={d.yr === last ? 700 : 400}>
+              {d.yr}　{fmt(d.v as number)}
+            </text>
+          ))}
+        </g>
+      )}
     </svg>
   );
 }
