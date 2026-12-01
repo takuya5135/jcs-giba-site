@@ -34,6 +34,16 @@ const ZH: Record<string, string> = {
   'スーパー：惣菜（既存店売上）': '超市：熟食（既有门店销售额）',
   '家計：調理食品（1世帯の月支出）': '家庭：调理食品（每户月支出）',
   '家計：冷凍調理食品（1世帯の月支出）': '家庭：冷冻调理食品（每户月支出）',
+  '人民元/ドル': '人民币/美元',
+  'タイバーツ/ドル': '泰铢/美元',
+  '家計：外食（一般外食、1世帯の月支出）': '家庭：外出就餐（一般外食，每户月支出）',
+  '人手（特定技能1号の受け入れ達成率）': '人手（特定技能1号接收上限达成率）',
+  外食業: '餐饮业',
+  飲食料品製造業: '食品饮料制造业',
+  物流倉庫: '物流仓储',
+  元: '元',
+  バーツ: '泰铢',
+  '%': '%',
   '前年比%': '同比%',
   円: '日元',
   '円/トン': '日元/吨',
@@ -70,6 +80,16 @@ const EN: Record<string, string> = {
   'スーパー：惣菜（既存店売上）': 'Supermarkets: deli (same-store sales)',
   '家計：調理食品（1世帯の月支出）': 'Households: prepared foods (monthly spend)',
   '家計：冷凍調理食品（1世帯の月支出）': 'Households: frozen prepared foods (monthly spend)',
+  '人民元/ドル': 'CNY per USD',
+  'タイバーツ/ドル': 'THB per USD',
+  '家計：外食（一般外食、1世帯の月支出）': 'Households: eating out (monthly spend)',
+  '人手（特定技能1号の受け入れ達成率）': 'Labor (Specified Skilled Worker (i): share of cap filled)',
+  外食業: 'Food service',
+  飲食料品製造業: 'Food & beverage manufacturing',
+  物流倉庫: 'Logistics warehousing',
+  元: 'CNY',
+  バーツ: 'THB',
+  '%': '%',
   '前年比%': 'YoY %',
   円: 'JPY',
   '円/トン': 'JPY/t',
@@ -110,7 +130,10 @@ function TrendSvg({ series, lang, W }: { series: [string, number][]; lang: Lang;
   const H = W < 480 ? 170 : 210, L = 44, R = 44, T = 10, B = 24;
   const x = (m: number) => L + ((m - 1) / 11) * (W - L - R);
   const y = (v: number) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
-  const fmt = (v: number) => (Math.abs(hi) >= 1000 ? Math.round(v).toLocaleString('ja-JP') : v.toLocaleString('ja-JP', { maximumFractionDigits: 1 }));
+  // 値の幅に応じて小数の桁を変える（人民元/ドルのように幅が小さい項目は2桁）
+  const span = hi - lo;
+  const dg = Math.abs(hi) >= 1000 ? 0 : span < 2 ? 2 : 1;
+  const fmt = (v: number) => v.toLocaleString('ja-JP', { minimumFractionDigits: dg === 2 ? 2 : 0, maximumFractionDigits: dg });
   const ticks = [lo + pad, (lo + hi) / 2, hi - pad];
   const last = years[years.length - 1];
   // 右端の年ラベルが重ならないように、上から順に12px以上あける
@@ -194,9 +217,12 @@ const Chg = ({ v, isPct }: { v: number | null; isPct: boolean }) => {
   return <span className={cls}>{signed(v, 1, isPct ? 'pt' : '%')}</span>;
 };
 
+const DIGITS: Record<string, number> = { 元: 3, バーツ: 2 }; // 為替（対ドル）は小数で見せる
 const fmtVal = (r: TeitenRow) =>
   r.単位 === '前年比%'
     ? signed(r.値, 1, '%')
+    : DIGITS[r.単位] != null
+    ? r.値.toLocaleString('ja-JP', { minimumFractionDigits: DIGITS[r.単位], maximumFractionDigits: DIGITS[r.単位] })
     : r.単位 === '%' || r.値 < 1000
     ? r.値.toLocaleString('ja-JP', { maximumFractionDigits: 1 })
     : Math.round(r.値).toLocaleString('ja-JP');

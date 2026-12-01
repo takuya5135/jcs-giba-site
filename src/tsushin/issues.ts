@@ -16,6 +16,25 @@ export type Issue = {
 
 export const ISSUES: Issue[] = [
   {
+    slug: '2026-12-mini',
+    no: 0,
+    label: 'ミニ便（12月）',
+    date: '2026-12-02',
+    title: 'キノコ鍋と、鍋が売れない冬',
+    dek: 'キノコだけのお鍋に感心した一方で、今年は鍋の具材が高く、鍋の商材まで売れないという話をよく聞きます。定点観測は項目を増やしました。',
+    public: false,
+    zh: {
+      label: '迷你版（12月）',
+      title: '蘑菇火锅，与火锅卖不动的冬天',
+      dek: '只用蘑菇做的火锅让我赞叹不已；而今年常听说火锅食材价格偏高，连火锅相关商品都卖不动了。定点观测新增了项目。',
+    },
+    en: {
+      label: 'Mini edition (December)',
+      title: 'A mushroom hot pot, and a winter when hot pots don’t sell',
+      dek: 'A hot pot made only of mushrooms impressed me, while this year hot-pot vegetables are so expensive that other hot-pot products are not selling either. Key figures now cover more items.',
+    },
+  },
+  {
     slug: '2026-11-extra',
     no: 0,
     label: '号外（海外人材）',
