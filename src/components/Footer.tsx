@@ -55,9 +55,13 @@ export default function Footer({ dict, locale }: Props) {
                   <td className="py-2.5 font-semibold text-gray-400">{dict.footer.table.est}</td>
                   <td className="py-2.5">{dict.footer.table.estVal}</td>
                 </tr>
-                <tr>
+                <tr className="border-b border-slate-800">
                   <td className="py-2.5 font-semibold text-gray-400">{dict.footer.table.loc}</td>
                   <td className="py-2.5 whitespace-pre-line">{dict.footer.table.locVal}</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 font-semibold text-gray-400">{dict.footer.table.org}</td>
+                  <td className="py-2.5">{dict.footer.table.orgVal}</td>
                 </tr>
               </tbody>
             </table>
