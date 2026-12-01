@@ -16,19 +16,19 @@ export const metadata: Metadata = {
 const TEXT = {
   ja: {
     h1: 'ギバ通信 バックナンバー',
-    lead: '毎月16日ごろ、お取引先とギバフレンドの皆さまにお届けしています。最新号はメールでお届けし、次の号の配信後にこちらへ掲載します。',
+    lead: '毎月16日ごろに本号、月の初めにミニ便を、お取引先とギバフレンドの皆さまにお届けしています。最新号はメールでお届けし、次の号の配信後にこちらへ掲載します。',
     empty: '2026年12月に創刊しました。バックナンバーは次号の配信後から掲載します。',
     ask: ['配信をご希望の方は ', ' までご連絡ください。'],
   },
   zh: {
     h1: 'Giba通讯 往期',
-    lead: '每月16日前后发送给合作伙伴和Giba朋友们。最新一期通过邮件发送，下一期发送后在此刊登。',
+    lead: '每月16日前后发送正刊，月初发送迷你版，送给合作伙伴和Giba朋友们。最新一期通过邮件发送，下一期发送后在此刊登。',
     empty: '本刊于2026年12月创刊。往期内容将在下一期发送后刊登。',
     ask: ['如希望订阅，请联系 ', '。'],
   },
   en: {
     h1: 'Giba Tsushin Back Issues',
-    lead: 'Sent around the 16th of every month to our business partners and Giba friends. The latest issue is delivered by email and posted here after the next issue goes out.',
+    lead: 'The main issue goes out around the 16th of every month, and a mini edition at the start of the month, to our business partners and Giba friends. The latest issue is delivered by email and posted here after the next issue goes out.',
     empty: 'Launched in December 2026. Back issues will be posted after the next issue is sent.',
     ask: ['To subscribe, please contact ', '.'],
   },
