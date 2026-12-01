@@ -35,6 +35,9 @@ const ZH: Record<string, string> = {
   '家計：調理食品（1世帯の月支出）': '家庭：调理食品（每户月支出）',
   '家計：冷凍調理食品（1世帯の月支出）': '家庭：冷冻调理食品（每户月支出）',
   '人民元/ドル': '人民币/美元',
+  '輸入：タイ産（CIF・ドル換算）': '进口：泰国产（CIF・美元换算）',
+  '輸入：中国産（CIF・ドル換算）': '进口：中国产（CIF・美元换算）',
+  'ドル/kg': '美元/kg',
   'タイバーツ/ドル': '泰铢/美元',
   '家計：外食（一般外食、1世帯の月支出）': '家庭：外出就餐（一般外食，每户月支出）',
   '人手（特定技能1号の受け入れ達成率）': '人手（特定技能1号接收上限达成率）',
@@ -81,6 +84,9 @@ const EN: Record<string, string> = {
   '家計：調理食品（1世帯の月支出）': 'Households: prepared foods (monthly spend)',
   '家計：冷凍調理食品（1世帯の月支出）': 'Households: frozen prepared foods (monthly spend)',
   '人民元/ドル': 'CNY per USD',
+  '輸入：タイ産（CIF・ドル換算）': 'Import: Thailand (CIF, in USD)',
+  '輸入：中国産（CIF・ドル換算）': 'Import: China (CIF, in USD)',
+  'ドル/kg': 'USD/kg',
   'タイバーツ/ドル': 'THB per USD',
   '家計：外食（一般外食、1世帯の月支出）': 'Households: eating out (monthly spend)',
   '人手（特定技能1号の受け入れ達成率）': 'Labor (Specified Skilled Worker (i): share of cap filled)',
@@ -217,7 +223,7 @@ const Chg = ({ v, isPct }: { v: number | null; isPct: boolean }) => {
   return <span className={cls}>{signed(v, 1, isPct ? 'pt' : '%')}</span>;
 };
 
-const DIGITS: Record<string, number> = { 元: 3, バーツ: 2 }; // 為替（対ドル）は小数で見せる
+const DIGITS: Record<string, number> = { 元: 3, バーツ: 2, 'ドル/kg': 2 }; // 為替（対ドル）は小数で見せる
 const fmtVal = (r: TeitenRow) =>
   r.単位 === '前年比%'
     ? signed(r.値, 1, '%')
