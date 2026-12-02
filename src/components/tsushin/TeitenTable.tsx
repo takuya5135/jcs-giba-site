@@ -35,6 +35,7 @@ const ZH: Record<string, string> = {
   '家計：調理食品（1世帯の月支出）': '家庭：调理食品（每户月支出）',
   '家計：冷凍調理食品（1世帯の月支出）': '家庭：冷冻调理食品（每户月支出）',
   '人民元/ドル': '人民币/美元',
+  '日本食肉輸出入協会の輸入見通し。統計の範囲が貿易統計と少し異なる': '日本食肉进出口协会的进口预测，统计范围与贸易统计略有不同',
   '輸入：タイ産（CIF・ドル換算）': '进口：泰国产（CIF・美元换算）',
   '輸入：ブラジル産（単価）': '进口：巴西产（单价）',
   '輸入：ブラジル産（CIF・ドル換算）': '进口：巴西产（CIF・美元换算）',
@@ -87,6 +88,7 @@ const EN: Record<string, string> = {
   '家計：調理食品（1世帯の月支出）': 'Households: prepared foods (monthly spend)',
   '家計：冷凍調理食品（1世帯の月支出）': 'Households: frozen prepared foods (monthly spend)',
   '人民元/ドル': 'CNY per USD',
+  '日本食肉輸出入協会の輸入見通し。統計の範囲が貿易統計と少し異なる': 'Import outlook by the Japan Meat Traders Association; its coverage differs slightly from trade statistics',
   '輸入：タイ産（CIF・ドル換算）': 'Import: Thailand (CIF, in USD)',
   '輸入：ブラジル産（単価）': 'Import: Brazil (unit price)',
   '輸入：ブラジル産（CIF・ドル換算）': 'Import: Brazil (CIF, in USD)',
@@ -122,7 +124,7 @@ const MONTH = {
 const YEAR_COLOR: Record<string, string> = { '2023': '#C9D1DE', '2024': '#9AA8BF', '2025': '#4E6A95', '2026': '#F09A26', '2027': '#C8661A' };
 
 // 年ごとに1本の線（横軸は1〜12月）。今年はオレンジで太く、過去の年は薄く
-function TrendChart(props: { series: [string, number][]; lang: Lang }) {
+function TrendChart(props: { series: [string, number][]; outlook?: [string, number][]; lang: Lang }) {
   // 実際の表示幅に合わせて描く（スマホでも文字が小さくならないように）
   const ref = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(0);
@@ -134,9 +136,9 @@ function TrendChart(props: { series: [string, number][]; lang: Lang }) {
   return <div ref={ref} className="w-full">{w > 0 && <TrendSvg {...props} W={w} />}</div>;
 }
 
-function TrendSvg({ series, lang, W }: { series: [string, number][]; lang: Lang; W: number }) {
+function TrendSvg({ series, outlook = [], lang, W }: { series: [string, number][]; outlook?: [string, number][]; lang: Lang; W: number }) {
   const years = Array.from(new Set(series.map((s) => s[0].slice(0, 4))));
-  const vals = series.map((s) => s[1]);
+  const vals = [...series.map((s) => s[1]), ...outlook.map((s) => s[1])];
   let lo = Math.min(...vals), hi = Math.max(...vals);
   const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
   const H = W < 480 ? 170 : 210, L = 44, R = 44, T = 10, B = 24;
@@ -163,10 +165,16 @@ function TrendSvg({ series, lang, W }: { series: [string, number][]; lang: Lang;
     const m = Math.round(((px - L) / (W - L - R)) * 11) + 1;
     setHm(Math.min(12, Math.max(1, m)));
   };
+  // 見込み（今年の残りの月）：最後の実績から点線でつなぐ
+  const lastPt = series[series.length - 1];
+  const ol = outlook.filter((s) => s[0] > lastPt[0] && s[0].startsWith(last));
+  const olAt = (m: number) => ol.find((s) => s[0] === `${last}-${String(m).padStart(2, '0')}`)?.[1];
+  const OL_LABEL = lang === 'en' ? 'Outlook' : lang === 'zh' ? '预测' : '見込み';
   const at = (yr: string, m: number) => series.find((s) => s[0] === `${yr}-${String(m).padStart(2, '0')}`)?.[1];
   const hv = hm ? years.map((yr) => ({ yr, v: at(yr, hm) })).filter((d) => d.v != null).reverse() : [];
   const MON_FULL = lang === 'en' ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] : Array.from({ length: 12 }, (_, i) => `${i + 1}月`);
-  const tipW = 112, tipH = 18 + hv.length * 16;
+  const hol = hm ? olAt(hm) : undefined;
+  const tipW = 112, tipH = 18 + (hv.length + (hol != null ? 1 : 0)) * 16;
   const tipX = hm ? (x(hm) + 10 + tipW > W - 4 ? x(hm) - 10 - tipW : x(hm) + 10) : 0;
   return (
     <svg
@@ -200,12 +208,28 @@ function TrendSvg({ series, lang, W }: { series: [string, number][]; lang: Lang;
           </g>
         );
       })}
-      {hm && hv.length > 0 && (
+      {ol.length > 0 && (
+        <g>
+          <polyline points={[lastPt, ...ol].map((s) => `${x(Number(s[0].slice(5, 7)))},${y(s[1])}`).join(' ')} fill="none" stroke={YEAR_COLOR[last] ?? '#F09A26'} strokeWidth={2.5} strokeDasharray="5 4" />
+          {ol.map((s) => (
+            <g key={s[0]}>
+              <circle cx={x(Number(s[0].slice(5, 7)))} cy={y(s[1])} r={4} fill="#fff" stroke={YEAR_COLOR[last] ?? '#F09A26'} strokeWidth={2} />
+              <text x={x(Number(s[0].slice(5, 7)))} y={y(s[1]) - 8} textAnchor="middle" fontSize="10" fill={YEAR_COLOR[last] ?? '#C8661A'}>{OL_LABEL}</text>
+            </g>
+          ))}
+        </g>
+      )}
+      {hm && (hv.length > 0 || hol != null) && (
         <g pointerEvents="none">
           <line x1={x(hm)} x2={x(hm)} y1={T} y2={H - B} stroke="#94A3B8" strokeDasharray="3 3" />
           {hv.map((d) => <circle key={d.yr} cx={x(hm)} cy={y(d.v as number)} r={3.5} fill="#fff" stroke={YEAR_COLOR[d.yr] ?? '#6B7280'} strokeWidth={2} />)}
           <rect x={tipX} y={T} width={tipW} height={tipH} rx={6} fill="#fff" stroke="#CBD5E1" />
           <text x={tipX + 8} y={T + 14} fontSize="11" fontWeight={700} fill="#0B2046">{MON_FULL[hm - 1]}</text>
+          {hol != null && (
+            <text x={tipX + 8} y={T + 30 + hv.length * 16} fontSize="11" fill={YEAR_COLOR[last] ?? '#C8661A'}>
+              {OL_LABEL}　{fmt(hol)}
+            </text>
+          )}
           {hv.map((d, i) => (
             <text key={d.yr} x={tipX + 8} y={T + 30 + i * 16} fontSize="11" fill={d.yr === '2023' ? '#7C889C' : YEAR_COLOR[d.yr] ?? '#6B7280'} fontWeight={d.yr === last ? 700 : 400}>
               {d.yr}　{fmt(d.v as number)}
@@ -302,7 +326,13 @@ export default function TeitenTable({ rows, lang = 'ja' }: { rows: TeitenRow[]; 
                         {/* 表が横にスクロールしても、グラフは画面の幅に収める */}
                         <div className="sticky left-3" style={{ width: 'min(100%, calc(100vw - 56px))' }}>
                           <div className="text-xs text-slate-500">{t(r.項目)}（{t(r.単位)}）</div>
-                          <TrendChart series={r.推移} lang={lang} />
+                          <TrendChart series={r.推移} outlook={r.見込} lang={lang} />
+                          {r.見込 && r.見込.length > 0 && (
+                            <div className="mt-1 text-[11px] text-slate-500">
+                              {lang === 'en' ? 'Dotted line: outlook' : lang === 'zh' ? '虚线为预测' : '点線は見込み'}
+                              {r.見込出典 ? `（${t(r.見込出典)}）` : ''}
+                            </div>
+                          )}
                         </div>
                       </td>
                     </tr>
