@@ -22,6 +22,14 @@ export const ISSUES: Issue[] = [
     title: '倉庫が足りない時代、選ばれるのは「数字の確かさ」',
     dek: '古い安い倉庫が消え、高い賃貸型に置き換わる。倉庫のコストが上がると、取引のルールも変わっていきます。ほかに、財布のひもと「ご褒美」、減税ウォッチ、全国の新店リスト。',
     public: false,
+    zh: {
+      title: '仓库不足的时代，被选中的是“数字的可靠性”',
+      dek: '便宜的老仓库逐渐消失，被昂贵的租赁型仓库取代。仓储成本上升，交易规则也随之改变。此外还有：钱包与“犒劳自己”、减税观察、日本全国新店列表。',
+    },
+    en: {
+      title: 'When warehouses run short, reliable numbers win',
+      dek: 'Cheap old warehouses are giving way to costly leased ones. As storage costs rise, the rules of trade change too. Also: tight wallets and the “treat,” tax cut watch, and new store openings across Japan.',
+    },
   },
   {
     slug: '2026-12-mini',

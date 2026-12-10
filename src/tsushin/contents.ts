@@ -5,6 +5,8 @@ import Issue202611, { sources as sources202611 } from './issues/2026-11/content'
 import Issue202611Zh, { sources as sources202611Zh } from './issues/2026-11/content.zh';
 import Issue202611En, { sources as sources202611En } from './issues/2026-11/content.en';
 import Issue202612, { sources as sources202612 } from './issues/2026-12/content';
+import Issue202612Zh, { sources as sources202612Zh } from './issues/2026-12/content.zh';
+import Issue202612En, { sources as sources202612En } from './issues/2026-12/content.en';
 import Mini202612, { sources as sourcesMini202612 } from './issues/2026-12-mini/content';
 import Mini202612Zh, { sources as sourcesMini202612Zh } from './issues/2026-12-mini/content.zh';
 import Mini202612En, { sources as sourcesMini202612En } from './issues/2026-12-mini/content.en';
@@ -12,7 +14,11 @@ import Mini202612En, { sources as sourcesMini202612En } from './issues/2026-12-m
 type Body = { Body: () => JSX.Element; sources: string[] };
 
 export const CONTENTS: Record<string, Partial<Record<Lang, Body>>> = {
-  '2026-12': { ja: { Body: Issue202612, sources: sources202612 } },
+  '2026-12': {
+    ja: { Body: Issue202612, sources: sources202612 },
+    zh: { Body: Issue202612Zh, sources: sources202612Zh },
+    en: { Body: Issue202612En, sources: sources202612En },
+  },
   '2026-12-mini': {
     ja: { Body: Mini202612, sources: sourcesMini202612 },
     zh: { Body: Mini202612Zh, sources: sourcesMini202612Zh },
