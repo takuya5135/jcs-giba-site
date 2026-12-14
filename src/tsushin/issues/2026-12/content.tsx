@@ -180,7 +180,7 @@ export default function Content() {
             「おいしいもの総選挙2026」（くふうカンパニー主催）で、エントリー436商品の中から最高グランプリ。537円。
           </p>
           <div className="mt-3 sm:flex sm:gap-4">
-            <img src="/images/tsushin/2026-12/katsuju.jpg" alt="フジのロースかつ重" className="mb-3 w-full rounded-lg sm:mb-0 sm:w-44 sm:shrink-0" />
+            <img src="/images/tsushin/2026-12/katsuju.jpg" alt="フジのロースかつ重" className="mb-3 h-auto w-full rounded-lg object-contain sm:mb-0 sm:w-52 sm:shrink-0 sm:self-start" />
             <div className="text-[15px] leading-[1.9] text-slate-700">
               <p>
                 雑味の少ない上品なダシ感で、素材の風味が活きています。玉ねぎの甘味や豚肉の旨味、揚げた衣の風味をバランス良く感じられます。調味料の味ではなく、具材の味。鮮度の高いインストア惣菜でしか挑戦できない商品設計です。

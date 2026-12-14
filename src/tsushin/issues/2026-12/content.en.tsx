@@ -174,14 +174,14 @@ export default function Content() {
 
         <H3>Examples of an affordable “treat”</H3>
         <P>
-          Mandai, which opened its first two stores in Shiga Prefecture on December 5, added a department-store-basement-style “face-to-face salad counter.” The dishes are colorful and a little luxurious, but mostly ¥300 or less per 100 g (before tax). Some fresh meat is sold by weight, so customers can buy “just the right amount” for their household (Ryutsu News). The counter seems to have drawn attention.
+          Mandai, which opened its first two stores in Shiga Prefecture on December 5, added a department-store-basement-style “face-to-face salad counter.” The dishes are colorful and a little luxurious, but mostly ¥300 or less per 100 g (before tax). Some fresh meat is sold by weight, so customers can buy “just the right amount” for their household (Ryutsu News). Buyers at local supermarkets seem to have taken note of it, too.
         </P>
         <Card title="Tasting notes: Fuji’s “Ichiban-dashi pork loin katsu-ju”">
           <p className="text-xs leading-relaxed text-slate-500">
             Top grand prize among 436 entries in the “Oishii Mono Sosenkyo 2026” (organized by Kufu Company). ¥537.
           </p>
           <div className="mt-3 sm:flex sm:gap-4">
-            <img src="/images/tsushin/2026-12/katsuju.jpg" alt="Fuji’s pork loin katsu-ju" className="mb-3 w-full rounded-lg sm:mb-0 sm:w-44 sm:shrink-0" />
+            <img src="/images/tsushin/2026-12/katsuju.jpg" alt="Fuji’s pork loin katsu-ju" className="mb-3 h-auto w-full rounded-lg object-contain sm:mb-0 sm:w-52 sm:shrink-0 sm:self-start" />
             <div className="text-[15px] leading-[1.9] text-slate-700">
               <p>
                 A refined, clean dashi lets the ingredients speak. The sweetness of the onion, the savoriness of the pork and the aroma of the fried coating are well balanced. You taste the ingredients, not the seasoning. It is a product design only fresh, in-store deli food could attempt.

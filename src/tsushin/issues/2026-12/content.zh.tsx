@@ -174,14 +174,14 @@ export default function Content() {
 
         <H3>触手可及的“犒劳”实例</H3>
         <P>
-          12月5日在滋贺县首次开出2家店的万代（Mandai），引入了百货店地下食品层风格的“面对面沙拉专柜”。菜品华丽又略显奢华，但以每100克300日元以下（不含税）为主。部分鲜肉改为称重销售，让顾客可以按家庭人数买到“刚刚好的量”（流通新闻）。这个卖场似乎颇受关注。
+          12月5日在滋贺县首次开出2家店的万代（Mandai），引入了百货店地下食品层风格的“面对面沙拉专柜”。菜品华丽又略显奢华，但以每100克300日元以下（不含税）为主。部分鲜肉改为称重销售，让顾客可以按家庭人数买到“刚刚好的量”（流通新闻）。当地超市的负责人似乎也很关注这个卖场。
         </P>
         <Card title="试吃报告：Fuji（富士）“头道高汤飘香！三元猪里脊炸猪排盖饭”">
           <p className="text-xs leading-relaxed text-slate-500">
             在“美味总选举2026”（Kufu Company主办）的436件参选商品中荣获最高大奖。537日元。
           </p>
           <div className="mt-3 sm:flex sm:gap-4">
-            <img src="/images/tsushin/2026-12/katsuju.jpg" alt="Fuji的里脊炸猪排盖饭" className="mb-3 w-full rounded-lg sm:mb-0 sm:w-44 sm:shrink-0" />
+            <img src="/images/tsushin/2026-12/katsuju.jpg" alt="Fuji的里脊炸猪排盖饭" className="mb-3 h-auto w-full rounded-lg object-contain sm:mb-0 sm:w-52 sm:shrink-0 sm:self-start" />
             <div className="text-[15px] leading-[1.9] text-slate-700">
               <p>
                 高汤清雅、杂味少，充分发挥了食材本身的风味。洋葱的甜、猪肉的鲜、炸衣的香，平衡得恰到好处。吃到的不是调味料的味道，而是食材的味道。这是只有新鲜度高的店内现做熟食才敢尝试的商品设计。
