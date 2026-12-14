@@ -19,7 +19,7 @@ export const sources = [
   'Ministry of Internal Affairs and Communications Family Income and Expenditure Survey; Japan Tourism Agency; Nikkei (Dec 8 and 9, 2026)',
   'Teikoku Databank survey of price revisions by 195 major food companies',
   'MAFF poultry market reports and daily meat wholesale market survey (Tokyo); Ministry of Finance Trade Statistics; ALIC egg wholesale prices',
-  'IMF primary commodity prices and exchange rates (FRED, Federal Reserve Bank of St. Louis); Supermarket Sales Statistics (3 associations); Immigration Services Agency of Japan',
+  'IMF primary commodity prices and exchange rates (FRED, Federal Reserve Bank of St. Louis; December is the Dec 1–11 average converted from European Central Bank reference rates); Supermarket Sales Statistics (3 associations); Immigration Services Agency of Japan',
   'MAFF Animal Quarantine Service notices (import suspensions and lifts)',
   'AJSM.jp opening calendar; Geomedian national supermarket and discount store map; company announcements',
 ];

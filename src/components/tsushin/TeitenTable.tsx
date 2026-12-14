@@ -132,7 +132,7 @@ const MONTH = {
 const YEAR_COLOR: Record<string, string> = { '2023': '#C9D1DE', '2024': '#9AA8BF', '2025': '#4E6A95', '2026': '#F09A26', '2027': '#C8661A' };
 
 // 年ごとに1本の線（横軸は1〜12月）。今年はオレンジで太く、過去の年は薄く
-function TrendChart(props: { series: [string, number][]; outlook?: [string, number][]; lang: Lang }) {
+function TrendChart(props: { series: [string, number][]; outlook?: [string, number][]; lang: Lang; prelim?: boolean }) {
   // 実際の表示幅に合わせて描く（スマホでも文字が小さくならないように）
   const ref = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(0);
@@ -144,7 +144,7 @@ function TrendChart(props: { series: [string, number][]; outlook?: [string, numb
   return <div ref={ref} className="w-full">{w > 0 && <TrendSvg {...props} W={w} />}</div>;
 }
 
-function TrendSvg({ series, outlook = [], lang, W }: { series: [string, number][]; outlook?: [string, number][]; lang: Lang; W: number }) {
+function TrendSvg({ series, outlook = [], lang, W, prelim = false }: { series: [string, number][]; outlook?: [string, number][]; lang: Lang; W: number; prelim?: boolean }) {
   const years = Array.from(new Set(series.map((s) => s[0].slice(0, 4))));
   const vals = [...series.map((s) => s[1]), ...outlook.map((s) => s[1])];
   let lo = Math.min(...vals), hi = Math.max(...vals);
@@ -177,7 +177,7 @@ function TrendSvg({ series, outlook = [], lang, W }: { series: [string, number][
   const lastPt = series[series.length - 1];
   const ol = outlook.filter((s) => s[0] > lastPt[0] && s[0].startsWith(last));
   const olAt = (m: number) => ol.find((s) => s[0] === `${last}-${String(m).padStart(2, '0')}`)?.[1];
-  const OL_LABEL = lang === 'en' ? 'Outlook' : lang === 'zh' ? '预测' : '見込み';
+  const OL_LABEL = prelim ? (lang === 'en' ? 'Prelim.' : lang === 'zh' ? '速报' : '速報') : lang === 'en' ? 'Outlook' : lang === 'zh' ? '预测' : '見込み';
   const at = (yr: string, m: number) => series.find((s) => s[0] === `${yr}-${String(m).padStart(2, '0')}`)?.[1];
   const hv = hm ? years.map((yr) => ({ yr, v: at(yr, hm) })).filter((d) => d.v != null).reverse() : [];
   const MON_FULL = lang === 'en' ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] : Array.from({ length: 12 }, (_, i) => `${i + 1}月`);
@@ -320,7 +320,10 @@ export default function TeitenTable({ rows, lang = 'ja' }: { rows: TeitenRow[]; 
                     </td>
                     <td className="px-3 py-2 text-right font-semibold tabular-nums text-[#0B2046]">{fmtVal(r)}</td>
                     <td className="px-3 py-2 text-xs text-slate-500">{t(r.単位)}</td>
-                    <td className="px-3 py-2 text-xs text-slate-500 whitespace-nowrap">{lang === 'en' ? ymEn(r.月) : ym(r.月)}</td>
+                    <td className="px-3 py-2 text-xs text-slate-500 whitespace-nowrap">
+                      {lang === 'en' ? ymEn(r.月) : ym(r.月)}
+                      {r.速報日 && <span className="block text-[10px] text-slate-400">{lang === 'en' ? `${r.速報日[0]}–${r.速報日[1]}, prelim.` : lang === 'zh' ? `${r.速報日[0]}〜${r.速報日[1]}日・速报` : `${r.速報日[0]}〜${r.速報日[1]}日・速報`}</span>}
+                    </td>
                     <td className="px-3 py-2 text-right tabular-nums">
                       <Chg v={c.mom} isPct={c.isPct} />
                     </td>
@@ -334,8 +337,18 @@ export default function TeitenTable({ rows, lang = 'ja' }: { rows: TeitenRow[]; 
                         {/* 表が横にスクロールしても、グラフは画面の幅に収める */}
                         <div className="sticky left-3" style={{ width: 'min(100%, calc(100vw - 56px))' }}>
                           <div className="text-xs text-slate-500">{t(r.項目)}（{t(r.単位)}）</div>
-                          <TrendChart series={r.推移} outlook={r.見込} lang={lang} />
-                          {r.見込 && r.見込.length > 0 && (
+                          <TrendChart series={r.推移} outlook={r.見込} lang={lang} prelim={!!r.速報日} />
+                          {r.速報日 && (
+                            <div className="mt-1 text-[11px] text-slate-500">
+                              {lang === 'en'
+                                ? `Dashed line: preliminary average for ${r.月 ? ymEn(r.月) : ''} ${r.速報日[0]}–${r.速報日[1]}`
+                                : lang === 'zh'
+                                  ? `虚线为${Number(r.月.slice(5, 7))}月${r.速報日[0]}〜${r.速報日[1]}日的平均（速报）`
+                                  : `破線は${Number(r.月.slice(5, 7))}月${r.速報日[0]}〜${r.速報日[1]}日の平均（速報）`}
+                              {r.見込出典 ? `（${t(r.見込出典)}）` : ''}
+                            </div>
+                          )}
+                          {!r.速報日 && r.見込 && r.見込.length > 0 && (
                             <div className="mt-1 text-[11px] text-slate-500">
                               {lang === 'en' ? 'Dotted line: outlook' : lang === 'zh' ? '虚线为预测' : '点線は見込み'}
                               {r.見込出典 ? `（${t(r.見込出典)}）` : ''}

@@ -27,6 +27,7 @@ export type TeitenRow = {
   推移?: [string, number][]; // 月次の系列（2023-01〜「月」）。行をタップするとグラフで開く
   見込?: [string, number][]; // 業界団体などの見通し（グラフに点線で描く）
   見込出典?: string;
+  速報日?: [number, number]; // 月の途中の値（例：[1, 11]＝1〜11日の平均）。グラフでは前月から破線でつなぐ
 };
 
 export const ym = (m: string) => `${m.slice(0, 4)}年${Number(m.slice(5, 7))}月`;
