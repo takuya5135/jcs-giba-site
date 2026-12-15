@@ -86,13 +86,14 @@ export default async function CrescentFoundingAssemblyNoticePage({ params }: Pro
                 <FileText className="h-4 w-4 shrink-0 text-[#F09A26] print:hidden" />
                 <span>【定款全文】クレセント協同組合 定款（案）（PDF）</span>
               </a>
+              <p className="hidden print:block mt-1 text-xs break-all">https://www.jcs-giba.com/files/crescent_teikan.pdf</p>
             </div>
 
             <p className="text-sm sm:text-base mb-8">
               掲載期間：令和8年12月21日から令和9年1月11日まで
             </p>
 
-            <div className="text-sm sm:text-base space-y-1 mb-8 text-right">
+            <div className="text-sm sm:text-base space-y-1 mb-8 text-left sm:text-right">
               <p>令和8年12月21日</p>
               <p>クレセント協同組合 発起人代表 山本健一朗</p>
               <p>発起人一同</p>
