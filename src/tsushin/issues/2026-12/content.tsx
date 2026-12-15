@@ -85,9 +85,9 @@ export default function Content() {
           <P>
             そういえばマイクロソフトの障害があった日、あるお客様が「今日使えなくて一番困っているのはCopilot」とおっしゃっていました。AIは強力な武器ですが、人間は使わなくなった能力が退化してしまいます。頼るほど便利になり、頼るほど自分の力が落ちていく。依存していくことの悩ましさを感じた2日間でした。
           </P>
-          <figure className="my-6 max-w-[240px]">
-            <img src="/images/tsushin/2026-12/haccp.jpg" alt="HACCPコーディネーター養成コースの修了証" className="w-full rounded-xl" />
-            <figcaption className="mt-2 text-xs text-slate-500">HACCPコーディネーター養成コースの修了証</figcaption>
+          <figure className="my-6 max-w-[360px]">
+            <img src="/images/tsushin/2026-12/haccp-card.jpg" alt="HACCPコーディネーター証と認定証" className="w-full rounded-xl" />
+            <figcaption className="mt-2 text-xs text-slate-500">HACCPコーディネーター証と認定証</figcaption>
           </figure>
         </div>
       </section>

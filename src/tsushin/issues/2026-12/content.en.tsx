@@ -86,9 +86,9 @@ export default function Content() {
           <P>
             On the day of the Microsoft outage, one customer told me, “What hurts most right now is not having Copilot.” AI is a powerful tool, but abilities we stop using fade away. The more we rely on it, the more convenient life gets, and the more our own skills decline. Those two days made me feel the dilemma of dependence.
           </P>
-          <figure className="my-6 max-w-[240px]">
-            <img src="/images/tsushin/2026-12/haccp.jpg" alt="HACCP Coordinator course certificate" className="w-full rounded-xl" />
-            <figcaption className="mt-2 text-xs text-slate-500">HACCP Coordinator course certificate</figcaption>
+          <figure className="my-6 max-w-[360px]">
+            <img src="/images/tsushin/2026-12/haccp-card.jpg" alt="HACCP Coordinator card and certificate" className="w-full rounded-xl" />
+            <figcaption className="mt-2 text-xs text-slate-500">HACCP Coordinator card and certificate</figcaption>
           </figure>
         </div>
       </section>

@@ -86,9 +86,9 @@ export default function Content() {
           <P>
             说起来，微软发生故障的那天，有位客户说：“现在用不了，最让人头疼的是Copilot。”AI是强有力的武器，但人一旦不再使用某种能力，这种能力就会退化。越依赖越方便，越依赖自己的能力就越下降。这两天让我深切感受到了依赖所带来的烦恼。
           </P>
-          <figure className="my-6 max-w-[240px]">
-            <img src="/images/tsushin/2026-12/haccp.jpg" alt="HACCP协调员培养课程结业证书" className="w-full rounded-xl" />
-            <figcaption className="mt-2 text-xs text-slate-500">HACCP协调员培养课程结业证书</figcaption>
+          <figure className="my-6 max-w-[360px]">
+            <img src="/images/tsushin/2026-12/haccp-card.jpg" alt="HACCP协调员证与认定证书" className="w-full rounded-xl" />
+            <figcaption className="mt-2 text-xs text-slate-500">HACCP协调员证与认定证书</figcaption>
           </figure>
         </div>
       </section>
