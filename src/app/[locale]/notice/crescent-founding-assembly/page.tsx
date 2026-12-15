@@ -57,7 +57,7 @@ export default async function CrescentFoundingAssemblyNoticePage({ params }: Pro
             <p className="text-center font-bold text-base mb-6">記</p>
 
             <div className="space-y-4 text-sm sm:text-base mb-8">
-              <p>1. 日時：令和9年1月11日（月・祝）午前10時00分 開会</p>
+              <p>1. 日時：令和9年1月11日（月・祝）午後5時00分 開会</p>
               <p>2. 場所：大阪府大阪市北区梅田1-2-2 大阪駅前第2ビル ふれあい貸し会議室 梅田No118</p>
               <div>
                 <p className="mb-2">3. 会議の目的たる事項</p>
