@@ -229,10 +229,15 @@ export default function Content() {
         <TeitenTable rows={teiten} lang="zh" />
 
         <h3 className="mt-10 mb-2 font-bold text-[#0B2046]">进口暂停・解除动态</h3>
-        <p className="mb-4 text-xs leading-relaxed text-slate-500">
-          根据日本农林水产省动物检疫所的通知（2026年11月4日〜12月9日）。日期为通知日。暂停{teishiCount('停止')}件・解除{teishiCount('解除')}件。“禽肉等”指鸡、鸭、火鸡等家禽的肉及其制品。12月9日，日本与欧盟就禽流感发生时的区域化原则（只暂停发生地区）达成相互认可，欧盟8国的暂停措施被一并解除。
-        </p>
-        <TeishiTable rows={teishi} lang="zh" />
+        <details className="rounded-xl border border-slate-200 bg-white p-4">
+          <summary className="cursor-pointer text-sm font-bold text-[#0B2046]">
+            ▶ 进口暂停・解除一览（11月4日〜12月9日，暂停{teishiCount('停止')}件・解除{teishiCount('解除')}件）
+          </summary>
+          <p className="mt-3 mb-4 text-xs leading-relaxed text-slate-500">
+            根据日本农林水产省动物检疫所的通知（2026年11月4日〜12月9日）。日期为通知日。暂停{teishiCount('停止')}件・解除{teishiCount('解除')}件。“禽肉等”指鸡、鸭、火鸡等家禽的肉及其制品。12月9日，日本与欧盟就禽流感发生时的区域化原则（只暂停发生地区）达成相互认可，欧盟8国的暂停措施被一并解除。
+          </p>
+          <TeishiTable rows={teishi} lang="zh" />
+        </details>
       </section>
 
       <Part>新店・改装开业（日本全国）</Part>

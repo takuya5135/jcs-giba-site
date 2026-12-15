@@ -228,10 +228,15 @@ export default function Content() {
         <TeitenTable rows={teiten} />
 
         <h3 className="mt-10 mb-2 font-bold text-[#0B2046]">輸入停止・解除の動き</h3>
-        <p className="mb-4 text-xs leading-relaxed text-slate-500">
-          農林水産省 動物検疫所の通知（2026年11月4日〜12月9日）から。日付は通知の日です。停止 {teishiCount('停止')}件・解除 {teishiCount('解除')}件。「家きん肉等」は、鶏・あひる・七面鳥など家きんの肉やその製品のことです。12月9日には、日本とEUが鳥インフルエンザ発生時の地域主義（発生した地域だけを止める扱い）を互いに認めることで合意し、EU8か国の停止がまとめて解除されました。
-        </p>
-        <TeishiTable rows={teishi} />
+        <details className="rounded-xl border border-slate-200 bg-white p-4">
+          <summary className="cursor-pointer text-sm font-bold text-[#0B2046]">
+            ▶ 輸入停止・解除の一覧（11月4日〜12月9日、停止 {teishiCount('停止')}件・解除 {teishiCount('解除')}件）
+          </summary>
+          <p className="mt-3 mb-4 text-xs leading-relaxed text-slate-500">
+            農林水産省 動物検疫所の通知（2026年11月4日〜12月9日）から。日付は通知の日です。停止 {teishiCount('停止')}件・解除 {teishiCount('解除')}件。「家きん肉等」は、鶏・あひる・七面鳥など家きんの肉やその製品のことです。12月9日には、日本とEUが鳥インフルエンザ発生時の地域主義（発生した地域だけを止める扱い）を互いに認めることで合意し、EU8か国の停止がまとめて解除されました。
+          </p>
+          <TeishiTable rows={teishi} />
+        </details>
       </section>
 
       <Part>新店・改装オープン（全国）</Part>

@@ -229,10 +229,15 @@ export default function Content() {
         <TeitenTable rows={teiten} lang="en" />
 
         <h3 className="mt-10 mb-2 font-bold text-[#0B2046]">Import suspensions and lifts</h3>
-        <p className="mb-4 text-xs leading-relaxed text-slate-500">
-          From MAFF Animal Quarantine Service notices (Nov 4–Dec 9, 2026). Dates are notice dates. {teishiCount('停止')} suspensions, {teishiCount('解除')} lifts. “Poultry meat, etc.” means meat and products of chickens, ducks, turkeys and other poultry. On December 9, Japan and the EU agreed to mutually recognize regionalization for avian influenza (halting only affected areas), and suspensions for eight EU countries were lifted together.
-        </p>
-        <TeishiTable rows={teishi} lang="en" />
+        <details className="rounded-xl border border-slate-200 bg-white p-4">
+          <summary className="cursor-pointer text-sm font-bold text-[#0B2046]">
+            ▶ Import suspensions and lifts (Nov 4–Dec 9: {teishiCount('停止')} suspensions, {teishiCount('解除')} lifts)
+          </summary>
+          <p className="mt-3 mb-4 text-xs leading-relaxed text-slate-500">
+            From MAFF Animal Quarantine Service notices (Nov 4–Dec 9, 2026). Dates are notice dates. {teishiCount('停止')} suspensions, {teishiCount('解除')} lifts. “Poultry meat, etc.” means meat and products of chickens, ducks, turkeys and other poultry. On December 9, Japan and the EU agreed to mutually recognize regionalization for avian influenza (halting only affected areas), and suspensions for eight EU countries were lifted together.
+          </p>
+          <TeishiTable rows={teishi} lang="en" />
+        </details>
       </section>
 
       <Part>NEW AND RENOVATED STORES (JAPAN)</Part>
