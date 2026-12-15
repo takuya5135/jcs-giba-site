@@ -110,7 +110,7 @@ export default function KaitoriPage({ params }: Props) {
 
         {/* 強み */}
         <div className="border-y border-slate-200 bg-white">
-          <Section tag="2つの強み" title="価格を崩さず、まとめて片付く">
+          <Section tag="2つの強み" title="特価を内密に、まとめて片付く">
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="rounded-xl bg-[#F8FAFC] p-6">
                 <p className="text-xs font-bold text-[#F09A26]">POINT 01</p>
