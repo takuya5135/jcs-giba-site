@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { getDictionary } from './dictionaries';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -8,6 +9,7 @@ import ContactSection from '@/components/ContactSection';
 import BusinessPillars from '@/components/BusinessPillars';
 import TsushinSection from '@/components/TsushinSection';
 import { getMailtoLink } from '@/lib/contact';
+import { formatNoticeDate, getSortedNotices } from '@/data/notices';
 import { Lightbulb, Users, Compass, ChevronRight } from 'lucide-react';
 
 type Props = {
@@ -70,6 +72,75 @@ export default async function Page({ params }: Props) {
             </div>
           </div>
         </section>
+
+        {/* --- お知らせ（日本語版のみ） --- */}
+        {locale === 'ja' && (() => {
+          const latestNotices = getSortedNotices().slice(0, 3);
+          return (
+            <section id="notice" className="py-10 bg-[#F8FAFC] border-b border-slate-200/70">
+              <div className="max-w-5xl mx-auto px-6 md:px-12">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs font-bold uppercase tracking-widest text-[#F09A26]">
+                      NOTICE
+                    </span>
+                    <h2 className="text-lg md:text-xl font-extrabold text-[#0B2046]">
+                      お知らせ
+                    </h2>
+                  </div>
+                  <Link
+                    href="/ja/notice"
+                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#0B2046] hover:text-[#F09A26] transition-colors"
+                  >
+                    <span>一覧を見る</span>
+                    <ChevronRight className="h-4 w-4" />
+                  </Link>
+                </div>
+
+                {latestNotices.length === 0 ? (
+                  <p className="text-sm text-gray-500 bg-white rounded-xl border border-slate-200/80 px-5 py-4">
+                    現在、お知らせはありません。
+                  </p>
+                ) : (
+                  <ul className="bg-white rounded-xl border border-slate-200/80 shadow-sm divide-y divide-slate-100 overflow-hidden">
+                    {latestNotices.map((notice) => (
+                      <li key={notice.id}>
+                        <Link
+                          href={notice.href}
+                          className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-5 py-3.5 hover:bg-slate-50 transition-colors group"
+                        >
+                          <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 min-w-0">
+                            <div className="flex items-center gap-2.5 shrink-0">
+                              <span
+                                className={`inline-block text-[11px] font-bold px-2 py-0.5 rounded ${
+                                  notice.category === '公告'
+                                    ? 'bg-[#0B2046] text-white'
+                                    : 'bg-[#F09A26]/10 text-[#F09A26]'
+                                }`}
+                              >
+                                {notice.category}
+                              </span>
+                              <time
+                                dateTime={notice.date}
+                                className="text-xs text-gray-500 font-medium tabular-nums"
+                              >
+                                {formatNoticeDate(notice.date)}
+                              </time>
+                            </div>
+                            <span className="text-sm font-semibold text-[#0B2046] group-hover:text-[#F09A26] transition-colors break-words">
+                              {notice.title}
+                            </span>
+                          </div>
+                          <ChevronRight className="hidden sm:block h-4 w-4 text-gray-400 group-hover:text-[#F09A26] shrink-0 transition-colors" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </section>
+          );
+        })()}
 
         {/* --- Business Pillars --- */}
         <BusinessPillars dict={dict} locale={locale} />

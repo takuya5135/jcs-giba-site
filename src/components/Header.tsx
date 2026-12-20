@@ -33,6 +33,7 @@ export default function Header({ dict, locale }: Props) {
     { href: "#why-us", label: dict.nav.whyUs },
     { href: "#flow", label: dict.nav.flow },
     { href: "#tsushin", label: dict.nav.tsushin },
+    ...(locale === 'ja' ? [{ href: "/ja/notice", label: "お知らせ" }] : []),
   ];
 
   const mailtoUrl = getMailtoLink(locale);
@@ -51,15 +52,25 @@ export default function Header({ dict, locale }: Props) {
 
         {/* PC用ナビゲーション */}
         <nav className="hidden xl:flex items-center space-x-7">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-xs font-semibold text-[#0B2046] hover:text-[#F09A26] transition-colors duration-300 whitespace-nowrap"
-            >
-              {link.label}
-            </a>
-          ))}
+          {navLinks.map((link) =>
+            link.href.startsWith('/') ? (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-xs font-semibold text-[#0B2046] hover:text-[#F09A26] transition-colors duration-300 whitespace-nowrap"
+              >
+                {link.label}
+              </Link>
+            ) : (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-xs font-semibold text-[#0B2046] hover:text-[#F09A26] transition-colors duration-300 whitespace-nowrap"
+              >
+                {link.label}
+              </a>
+            )
+          )}
 
           {/* 言語切り替え */}
           <div className="flex items-center space-x-2 text-xs font-bold border-l border-slate-200 pl-6">
@@ -107,16 +118,27 @@ export default function Header({ dict, locale }: Props) {
       {isOpen && (
         <div className="xl:hidden bg-white border-b border-slate-100 py-6 px-6 shadow-inner">
           <nav className="flex flex-col space-y-4">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setIsOpen(false)}
-                className="text-sm font-semibold text-[#0B2046] hover:text-[#F09A26] transition-colors py-2 border-b border-slate-50"
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) =>
+              link.href.startsWith('/') ? (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className="text-sm font-semibold text-[#0B2046] hover:text-[#F09A26] transition-colors py-2 border-b border-slate-50"
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className="text-sm font-semibold text-[#0B2046] hover:text-[#F09A26] transition-colors py-2 border-b border-slate-50"
+                >
+                  {link.label}
+                </a>
+              )
+            )}
 
             {/* 言語切り替え */}
             <div className="flex items-center space-x-2 py-2 border-b border-slate-50 flex-wrap gap-y-2">
