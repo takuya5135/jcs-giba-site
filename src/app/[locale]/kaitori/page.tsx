@@ -13,9 +13,9 @@ export function generateStaticParams() {
 }
 
 export const metadata: Metadata = {
-  title: '冷凍食品のお悩み在庫 一括買い取り | 合同会社JCSギバ',
+  title: '冷凍食品の在庫買取（過剰在庫・賞味期限期近・B級品）| 合同会社JCSギバ',
   description:
-    '冷凍食品（業務用・家庭用）の過剰在庫・季節品・ロットアウト・リコール品・賞味期限期近品・製造端材・規格外品を一括で買い取り査定。お弁当屋さんなどの業務筋へ販売するため、特価の情報が漏れにくく、ブランド価値と市場価格を守れます。株式会社フレックスと連携。',
+    '冷凍食品（業務用・家庭用）の過剰在庫・イベント用商品の残り・アイテムカット品・賞味期限期近品・包材ダメージ品・製造端材を一括で買い取り査定。目安100kg以上、納品ベースでのお取引。お弁当屋さんなどの業務筋へ販売するため、特価の情報が漏れにくい。株式会社フレックスと連携。',
 };
 
 const ITEMS = [
@@ -30,9 +30,31 @@ const ITEMS = [
 const STEPS = [
   ['ご相談', 'メールで、品名・規格・数量・賞味期限・特価理由・希望価格などを教えてください。写真や規格書があると、より迅速に対応できます。'],
   ['査定・お見積り', 'まとまった数量でも、一括で査定してお見積りします。'],
-  ['お引き取り', 'フレックスの専用倉庫（㈱アクティブ綾川物流センター／香川県綾川町）へ、一括で納品いただきます。'],
+  ['納品', 'フレックスの専用倉庫（㈱アクティブ綾川物流センター／香川県綾川町）へ、一括で納品いただきます。'],
   ['業務筋へ販売', 'お弁当屋さんなどの業務筋で、調理・加工されて消費されます。'],
 ];
+
+const CASES = [
+  ['イベント用商品の残り', '催事・キャンペーン向けに作った商品が、期間後に残ってしまった'],
+  ['アイテムカット品', '取引先の定番から外れ、行き場がなくなった'],
+  ['賞味期限期近', '納品期限を過ぎ、通常のルートに出せなくなった'],
+  ['包材ダメージ品', '外箱や袋の傷・汚れで、通常品として出荷できない'],
+];
+
+const FAQ = [
+  ['どれくらいの量から相談できますか？', '納品ベースでのお取引のため、倉庫までの運賃をかけても見合う量が目安です。宅配便で送るような小口ではなく、おおむね100kg以上からご相談ください。'],
+  ['運賃はどちらの負担ですか？', '査定は納品ベース（指定倉庫に届いた状態）での価格です。倉庫までの運賃は、お売りいただく側でご負担をお願いしています。'],
+  ['相談から取引まで、どれくらいかかりますか？', '品目や数量によりますが、一例として、ご相談から1〜2週間ほどで納品・お取引となったケースがあります。'],
+  ['冷凍食品以外も扱えますか？', '原則として冷凍食品（業務用・家庭用）に限ります。それ以外の品は、内容によりご相談ください。'],
+  ['取引口座がなくても大丈夫ですか？', '口座が未開設の場合のお支払い条件については、お気軽にご相談ください。'],
+  ['特価で出したことが、取引先に知られませんか？', '販売先は主にお弁当屋さんなどの業務筋で、商品は調理・加工された形で消費者に届きます。一般の小売店やネット通販にそのまま並ばないため、特価の情報が広まりにくい販売先です。'],
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
 
 const mailto = (() => {
   const subject = '【在庫買い取りのご相談】';
@@ -150,6 +172,33 @@ export default function KaitoriPage({ params }: Props) {
           <p className="mt-4 text-sm text-slate-600">
             口座が未開設の場合のお支払い条件については、お気軽にご相談ください。
           </p>
+        </Section>
+
+        {/* 取り扱い例 */}
+        <div className="border-y border-slate-200 bg-white">
+          <Section tag="取り扱い例" title="これまでにご相談いただいた在庫">
+            <div className="grid gap-3 sm:grid-cols-2">
+              {CASES.map(([t, d]) => (
+                <div key={t} className="rounded-xl bg-[#F8FAFC] p-5">
+                  <p className="font-bold text-[#0B2046]">{t}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{d}</p>
+                </div>
+              ))}
+            </div>
+          </Section>
+        </div>
+
+        {/* よくある質問 */}
+        <Section tag="よくある質問" title="ご相談の前に">
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+          <dl className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
+            {FAQ.map(([q, a]) => (
+              <div key={q} className="p-5">
+                <dt className="font-bold text-[#0B2046]">Q. {q}</dt>
+                <dd className="mt-2 text-sm leading-relaxed text-slate-700">A. {a}</dd>
+              </div>
+            ))}
+          </dl>
         </Section>
 
         {/* 体制 */}
