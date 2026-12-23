@@ -28,15 +28,7 @@ export type NoticeItem = {
   href: string;
 };
 
-export const NOTICES: NoticeItem[] = [
-  {
-    id: 'crescent-founding-assembly-2026-12-21',
-    date: '2026-12-21',
-    category: '公告',
-    title: 'クレセント協同組合 創立総会開催公告',
-    href: '/ja/notice/crescent-founding-assembly',
-  },
-];
+export const NOTICES: NoticeItem[] = [];
 
 /**
  * 日付の新しい順に並べ替えたお知らせ一覧を返します。
