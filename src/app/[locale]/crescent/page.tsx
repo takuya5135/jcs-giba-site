@@ -57,18 +57,6 @@ export default function CrescentPage({ params }: Props) {
       </header>
 
       <main>
-        {/* 公告案内バー */}
-        <div className="border-b border-[#E3DFD5] bg-white/80">
-          <div className="mx-auto flex max-w-4xl items-center justify-center px-5 py-3 text-center">
-            <Link
-              href="/ja/notice/crescent-founding-assembly"
-              className="text-xs sm:text-sm font-bold text-[#0B2046] hover:text-[#B9822E] underline underline-offset-4 transition-colors"
-            >
-              【公告】クレセント協同組合 創立総会開催公告（令和8年12月21日）はこちら
-            </Link>
-          </div>
-        </div>
-
         {/* ヒーロー */}
         <section className="mx-auto max-w-4xl px-5 pt-14 text-center">
           <p className="text-base text-[#555]" style={serif}>
