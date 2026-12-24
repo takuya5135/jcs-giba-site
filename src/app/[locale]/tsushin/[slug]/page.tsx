@@ -38,6 +38,12 @@ export function generateMetadata({ params }: Props): Metadata {
     description: h.dek,
     // 最新号は検索に載せない（次号の配信後に公開）
     robots: h.issue.public ? undefined : { index: false, follow: false },
+    alternates: {
+      canonical: `/${params.locale}/tsushin/${params.slug}`,
+      languages: Object.fromEntries(
+        (Object.keys(CONTENTS[params.slug] ?? {}) as Lang[]).map((l) => [l, `/${l}/tsushin/${params.slug}`]),
+      ),
+    },
   };
 }
 

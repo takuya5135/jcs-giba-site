@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
 import { getDictionary } from './dictionaries';
@@ -15,6 +16,13 @@ import { Lightbulb, Users, Compass, ChevronRight } from 'lucide-react';
 type Props = {
   params: { locale: string };
 };
+
+// トップページの正規URLと言語別ページ（検索エンジン向け）
+export function generateMetadata({ params }: Props): Metadata {
+  return {
+    alternates: { canonical: `/${params.locale}`, languages: { ja: '/ja', zh: '/zh', en: '/en' } },
+  };
+}
 
 export default async function Page({ params }: Props) {
   const dict = await getDictionary(params.locale);

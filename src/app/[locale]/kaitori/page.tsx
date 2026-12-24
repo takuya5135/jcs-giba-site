@@ -13,6 +13,7 @@ export function generateStaticParams() {
 }
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/ja/kaitori' },
   title: '冷凍食品の在庫買取（過剰在庫・賞味期限期近・B級品）| 合同会社JCSギバ',
   description:
     '冷凍食品（業務用・家庭用）の過剰在庫・イベント用商品の残り・アイテムカット品・賞味期限期近品・包材ダメージ品・製造端材を一括で買い取り査定。目安100kg以上、納品ベースでのお取引。お弁当屋さんなどの業務筋へ販売するため、特価の情報が漏れにくい。株式会社フレックスと連携。',

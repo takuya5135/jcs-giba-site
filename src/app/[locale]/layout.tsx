@@ -15,6 +15,8 @@ export async function generateMetadata({ params }: Omit<Props, 'children'>): Pro
   const isJa = params.locale === 'ja';
   
   return {
+    // 相対URL（canonical など）の基準。vercel.app など別ドメインで開かれても正規のURLを示す
+    metadataBase: new URL("https://www.jcs-giba.com"),
     title: isJa 
       ? "合同会社JCSギバ | 情熱と知性で道を切り拓き、誠意あるGIVERとして豊かな社会を共創する"
       : "JCS Giba LLC | Blazing trails with passion and intelligence, co-creating a prosperous society as a sincere GIVER",

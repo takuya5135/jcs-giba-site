@@ -8,10 +8,16 @@ import { UI, isLang } from '@/tsushin/i18n';
 
 type Props = { params: { locale: string } };
 
-export const metadata: Metadata = {
-  title: 'ギバ通信 バックナンバー | 合同会社JCSギバ',
-  description: '合同会社JCSギバが毎月お届けする「ギバ通信」のバックナンバーです。食肉・食品の相場と物流の数字を、現場の話と一緒に読み解きます。',
-};
+export function generateMetadata({ params }: Props): Metadata {
+  return {
+    title: 'ギバ通信 バックナンバー | 合同会社JCSギバ',
+    description: '合同会社JCSギバが毎月お届けする「ギバ通信」のバックナンバーです。食肉・食品の相場と物流の数字を、現場の話と一緒に読み解きます。',
+    alternates: {
+      canonical: `/${params.locale}/tsushin`,
+      languages: { ja: '/ja/tsushin', zh: '/zh/tsushin', en: '/en/tsushin' },
+    },
+  };
+}
 
 const TEXT = {
   ja: {

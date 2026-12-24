@@ -15,6 +15,7 @@ export function generateStaticParams() {
 }
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/ja/notice' },
   title: 'お知らせ一覧 | 合同会社JCSギバ',
   description: '合同会社JCSギバからのお知らせ・公告一覧です。',
 };

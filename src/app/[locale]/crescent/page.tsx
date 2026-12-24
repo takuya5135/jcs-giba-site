@@ -13,6 +13,7 @@ export function generateStaticParams() {
 }
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/ja/crescent' },
   title: 'クレセント協同組合（仮称）設立準備室 | 寄り添い、支える',
   description:
     '2027年春 設立予定。育成就労監理支援機関・特定技能登録支援機関として、人と企業に寄り添い、支え続ける組合を目指します。兵庫県西宮市。',
