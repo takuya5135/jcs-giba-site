@@ -21,7 +21,7 @@ export default function Content() {
       <section className="sm:flex sm:items-start sm:gap-4">
         <img src="/images/tsushin/hata.png" alt="畑 拓也" width={88} height={88} className="h-16 w-16 shrink-0 rounded-full sm:mt-3 sm:h-[88px] sm:w-[88px]" />
         <div>
-          <P>謹んで新年の挨拶を申し上げます。</P>
+          <P>謹んで新年のご挨拶を申し上げます。</P>
           <P>年の初めのつぶやきとして、以前からたびたびご質問をいただいております、社名の由来をお話しさせてください。</P>
           <P>「JCS」は、コンビニのSV時代にある研修で教わった言葉から取りました。ビジネスを行う上で、人を動かす上で、大切なのは「情熱（Jōnetsu）」「知性（Chisei）」「誠意（Seii）」の三つだ、という教えです。コンビニを離れてからも、ずっと心に留めてきたプリンシプルです。</P>
           <P>「ギバ」は会社のビジョンです。英語の「GIVER（与える人）」から取りました。ビジネスは「奪い合いではなく、与え合いで行きたいですよね」「お互いの良い面を出し合って、新しい価値を生み出していきたいですよね」という思いを込めています。</P>
