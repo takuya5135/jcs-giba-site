@@ -7,6 +7,9 @@ import Issue202611En, { sources as sources202611En } from './issues/2026-11/cont
 import Issue202612, { sources as sources202612 } from './issues/2026-12/content';
 import Issue202612Zh, { sources as sources202612Zh } from './issues/2026-12/content.zh';
 import Issue202612En, { sources as sources202612En } from './issues/2026-12/content.en';
+import Mini202701, { sources as sourcesMini202701 } from './issues/2027-01-mini/content';
+import Mini202701Zh, { sources as sourcesMini202701Zh } from './issues/2027-01-mini/content.zh';
+import Mini202701En, { sources as sourcesMini202701En } from './issues/2027-01-mini/content.en';
 import Mini202612, { sources as sourcesMini202612 } from './issues/2026-12-mini/content';
 import Mini202612Zh, { sources as sourcesMini202612Zh } from './issues/2026-12-mini/content.zh';
 import Mini202612En, { sources as sourcesMini202612En } from './issues/2026-12-mini/content.en';
@@ -18,6 +21,11 @@ export const CONTENTS: Record<string, Partial<Record<Lang, Body>>> = {
     ja: { Body: Issue202612, sources: sources202612 },
     zh: { Body: Issue202612Zh, sources: sources202612Zh },
     en: { Body: Issue202612En, sources: sources202612En },
+  },
+  '2027-01-mini': {
+    ja: { Body: Mini202701, sources: sourcesMini202701 },
+    zh: { Body: Mini202701Zh, sources: sourcesMini202701Zh },
+    en: { Body: Mini202701En, sources: sourcesMini202701En },
   },
   '2026-12-mini': {
     ja: { Body: Mini202612, sources: sourcesMini202612 },

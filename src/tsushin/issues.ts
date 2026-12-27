@@ -16,6 +16,25 @@ export type Issue = {
 
 export const ISSUES: Issue[] = [
   {
+    slug: '2027-01-mini',
+    no: 0,
+    label: 'ミニ便（1月）',
+    date: '2027-01-04',
+    title: '社名の由来　情熱・知性・誠意と「与える人」',
+    dek: '年の初めに、たびたびご質問をいただく社名の由来をお話しします。定点観測は12月までの数字に更新しました。',
+    public: false,
+    zh: {
+      label: '迷你版（1月）',
+      title: '公司名称的由来：热情・知性・诚意与“给予者”',
+      dek: '新年伊始，谈谈经常有人问起的公司名称的由来。定点观测已更新至12月的数据。',
+    },
+    en: {
+      label: 'Mini edition (January)',
+      title: 'Where our name comes from: passion, intelligence, sincerity — and “giver”',
+      dek: 'To start the year, the story behind our company name, which I am often asked about. Key figures are updated through December.',
+    },
+  },
+  {
     slug: '2026-12',
     no: 1,
     date: '2026-12-16',
