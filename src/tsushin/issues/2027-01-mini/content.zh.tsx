@@ -45,6 +45,7 @@ export default function Content() {
       <section>
         <p className="mb-4 text-xs leading-relaxed text-slate-500">每期列出同样的数字。上涨的用红色、下降的用绿色表示（库容占用率和达成率为百分点之差）。各项统计的公布时间不同，因此“月份”因项目而异。进口为通关时的单价，日本产牛猪为胴体价格（含税），日本产鸡肉为批发价（不含税）。</p>
         <TeitenTable rows={teiten} lang="zh" />
+        <p className="mt-2 text-[11px] leading-relaxed text-slate-500">人手达成率＝特定技能1号在留人数÷现行接收预计人数（餐饮业5万人、食品饮料制造业13万3,500人），每半年更新。物流仓储领域的考试于2026年10月刚刚开始，待有在留人数后再列出。</p>
       </section>
     </>
   );

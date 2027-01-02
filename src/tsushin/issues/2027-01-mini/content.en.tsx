@@ -45,6 +45,7 @@ export default function Content() {
       <section>
         <p className="mb-4 text-xs leading-relaxed text-slate-500">We list the same figures every issue. Increases are shown in red and decreases in green (occupancy and fill rates show the change in percentage points). Because each statistic is released on a different schedule, the month differs by item. Imports are customs unit values; Japanese beef and pork are carcass prices (tax included); Japanese chicken is the wholesale price (before tax).</p>
         <TeitenTable rows={teiten} lang="en" />
+        <p className="mt-2 text-[11px] leading-relaxed text-slate-500">The labor fill rate is the number of Specified Skilled Worker (i) residents divided by the current cap (50,000 for food service; 133,500 for food & beverage manufacturing), updated every six months. Tests for logistics warehousing only began in October 2026, so we will add it once resident numbers are published.</p>
       </section>
     </>
   );

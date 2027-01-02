@@ -45,6 +45,7 @@ export default function Content() {
       <section>
         <p className="mb-4 text-xs leading-relaxed text-slate-500">毎号、同じ数字を並べます。上がったものを赤、下がったものを緑で表示しています（庫腹占有率と達成率はポイント差）。統計ごとに公表の時期が違うため、「月」は項目ごとに異なります。輸入は通関時の単価、国産の牛豚は枝肉価格（税込）、国産の鶏は卸値（税別）です。</p>
         <TeitenTable rows={teiten} />
+        <p className="mt-2 text-[11px] leading-relaxed text-slate-500">人手の達成率は、特定技能1号の在留者数を、いまの受入れ見込数（外食業5万人、飲食料品製造業13万3,500人）で割ったものです（半年ごと）。物流倉庫は2026年10月に試験が始まったばかりなので、在留者の数字が出たら載せます。</p>
       </section>
     </>
   );

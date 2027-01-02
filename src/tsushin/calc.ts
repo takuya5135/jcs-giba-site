@@ -28,6 +28,9 @@ export type TeitenRow = {
   見込?: [string, number][]; // 業界団体などの見通し（グラフに点線で描く）
   見込出典?: string;
   速報日?: [number, number]; // 月の途中の値（例：[1, 11]＝1〜11日の平均）。グラフでは前月から破線でつなぐ
+  人数?: [string, number][]; // 半年ごとの在留者数（特定技能）。あればグラフは時系列の人数＋上限の線で描く
+  上限?: number; // 受入れ見込数（在留の上限）
+  半年ごと?: boolean; // 前月比の欄を「半年前比」として見せる（前月値＝半年前、前年値＝1年前）
 };
 
 export const ym = (m: string) => `${m.slice(0, 4)}年${Number(m.slice(5, 7))}月`;

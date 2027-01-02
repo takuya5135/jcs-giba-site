@@ -249,6 +249,73 @@ function TrendSvg({ series, outlook = [], lang, W, prelim = false }: { series: [
   );
 }
 
+
+// 特定技能：半年ごとの在留者数を時系列の折れ線で。上限（受入れ見込数）を破線で引く
+function HeadcountChart(props: { series: [string, number][]; cap?: number; lang: Lang }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [w, setW] = useState(0);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const ro = new ResizeObserver(() => setW(el.clientWidth)); ro.observe(el); setW(el.clientWidth);
+    return () => ro.disconnect();
+  }, []);
+  return <div ref={ref} className="w-full">{w > 0 && <HeadcountSvg {...props} W={w} />}</div>;
+}
+
+function HeadcountSvg({ series, cap, lang, W }: { series: [string, number][]; cap?: number; lang: Lang; W: number }) {
+  const H = W < 480 ? 190 : 230, L = 52, R = 28, T = 18, B = 26;
+  const hi = Math.max(cap ?? 0, ...series.map((s) => s[1])) * 1.1;
+  const n = series.length;
+  const x = (i: number) => L + (n === 1 ? 0.5 : i / (n - 1)) * (W - L - R);
+  const y = (v: number) => T + (1 - v / hi) * (H - T - B);
+  const man = (v: number) => v === 0 ? '0' : (lang === 'en' ? `${Math.round(v / 1000).toLocaleString('en-US')}k` : `${(v / 10000).toLocaleString('ja-JP', { maximumFractionDigits: 1 })}万`);
+  const label = (m: string) => (lang === 'en' ? `${ymEn(m).slice(0, 3)} '${m.slice(2, 4)}` : `${m.slice(2, 4)}/${Number(m.slice(5, 7))}`);
+  const ticks = [0, hi / 2 / 1.1, hi / 1.1];
+  const capLabel = lang === 'en' ? 'Cap' : lang === 'zh' ? '上限' : '上限';
+  const [hi_, setHi] = useState<number | null>(null);
+  const pick = (clientX: number, el: SVGSVGElement) => {
+    const px = clientX - el.getBoundingClientRect().left;
+    setHi(Math.min(n - 1, Math.max(0, Math.round(((px - L) / (W - L - R)) * (n - 1)))));
+  };
+  const fmt = (v: number) => `${v.toLocaleString('ja-JP')}${lang === 'en' ? '' : '人'}`;
+  const showEvery = W < 480 && n > 5 ? 2 : 1;
+  return (
+    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" style={{ touchAction: 'pan-y' }}
+      onMouseMove={(e) => pick(e.clientX, e.currentTarget)} onMouseLeave={() => setHi(null)}
+      onTouchStart={(e) => pick(e.touches[0].clientX, e.currentTarget)} onTouchMove={(e) => pick(e.touches[0].clientX, e.currentTarget)}
+      onClick={(e) => e.stopPropagation()}>
+      {ticks.map((t, i) => (
+        <g key={i}>
+          <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="#E5E7EB" />
+          <text x={L - 6} y={y(t) + 4} textAnchor="end" fontSize="11" fill="#6B7280">{man(t)}</text>
+        </g>
+      ))}
+      {cap != null && (
+        <g>
+          <line x1={L} x2={W - R} y1={y(cap)} y2={y(cap)} stroke="#DC2626" strokeWidth={1.5} strokeDasharray="6 4" />
+          <text x={L + 4} y={y(cap) - 5} fontSize="11" fill="#DC2626">{capLabel} {cap.toLocaleString('ja-JP')}{lang === 'en' ? '' : '人'}</text>
+        </g>
+      )}
+      <polyline points={series.map((s, i) => `${x(i)},${y(s[1])}`).join(' ')} fill="none" stroke="#F09A26" strokeWidth={3} strokeLinejoin="round" />
+      {series.map((s, i) => (
+        <g key={s[0]}>
+          <circle cx={x(i)} cy={y(s[1])} r={i === n - 1 ? 4.5 : 3} fill="#F09A26" />
+          {i % showEvery === (n - 1) % showEvery && <text x={x(i)} y={H - 7} textAnchor="middle" fontSize="11" fill="#6B7280">{label(s[0])}</text>}
+        </g>
+      ))}
+      <text x={x(n - 1) - 6} y={y(series[n - 1][1]) - 9} textAnchor="end" fontSize="11" fontWeight={700} fill="#C8661A">{fmt(series[n - 1][1])}</text>
+      {hi_ != null && hi_ !== n - 1 && (
+        <g pointerEvents="none">
+          <line x1={x(hi_)} x2={x(hi_)} y1={T} y2={H - B} stroke="#94A3B8" strokeDasharray="3 3" />
+          <rect x={Math.min(x(hi_) + 8, W - 118)} y={T} width={110} height={36} rx={6} fill="#fff" stroke="#CBD5E1" />
+          <text x={Math.min(x(hi_) + 16, W - 110)} y={T + 15} fontSize="11" fontWeight={700} fill="#0B2046">{lang === 'en' ? ymEn(series[hi_][0]) : ym(series[hi_][0])}</text>
+          <text x={Math.min(x(hi_) + 16, W - 110)} y={T + 30} fontSize="11" fill="#C8661A">{fmt(series[hi_][1])}</text>
+        </g>
+      )}
+    </svg>
+  );
+}
+
 const HEAD = {
   ja: ['項目', '最新', '単位', '月', '前月比', '前年比'],
   zh: ['项目', '最新', '单位', '月份', '环比', '同比'],
@@ -274,7 +341,7 @@ const fmtVal = (r: TeitenRow) =>
 export default function TeitenTable({ rows, lang = 'ja' }: { rows: TeitenRow[]; lang?: Lang }) {
   const t = (v: string) => (lang === 'zh' ? ZH[v] ?? v : lang === 'en' ? EN[v] ?? v : v);
   const [open, setOpen] = useState<string | null>(null);
-  const hasTrend = rows.some((r) => r.推移 && r.推移.length > 1);
+  const hasTrend = rows.some((r) => (r.推移 && r.推移.length > 1) || (r.人数 && r.人数.length > 1));
   const h = HEAD[lang];
   const groups: string[] = [];
   rows.forEach((r) => !groups.includes(r.分類) && groups.push(r.分類));
@@ -305,7 +372,7 @@ export default function TeitenTable({ rows, lang = 'ja' }: { rows: TeitenRow[]; 
               .map((r) => {
                 const c = teitenChange(r);
                 const key = r.分類 + r.項目;
-                const can = !!(r.推移 && r.推移.length > 1);
+                const can = !!((r.人数 && r.人数.length > 1) || (r.推移 && r.推移.length > 1));
                 const isOpen = open === key;
                 return (
                   <Fragment key={key}>
@@ -326,18 +393,28 @@ export default function TeitenTable({ rows, lang = 'ja' }: { rows: TeitenRow[]; 
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums">
                       <Chg v={c.mom} isPct={c.isPct} />
+                      {r.半年ごと && c.mom != null && <span className="block whitespace-nowrap text-[10px] text-slate-400">{lang === 'en' ? 'vs 6 mo.' : lang === 'zh' ? '较半年前' : '半年前比'}</span>}
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums">
                       <Chg v={c.yoy} isPct={c.isPct} />
                     </td>
                   </tr>
-                  {isOpen && r.推移 && (
+                  {isOpen && (r.人数 || r.推移) && (
                     <tr className="bg-slate-50">
                       <td colSpan={6} className="px-3 pb-3 pt-1">
                         {/* 表が横にスクロールしても、グラフは画面の幅に収める */}
                         <div className="sticky left-3" style={{ width: 'min(100%, calc(100vw - 56px))' }}>
-                          <div className="text-xs text-slate-500">{t(r.項目)}（{t(r.単位)}）</div>
-                          <TrendChart series={r.推移} outlook={r.見込} lang={lang} prelim={!!r.速報日} />
+                          {r.人数 ? (
+                            <>
+                              <div className="text-xs text-slate-500">{t(r.項目)}（{lang === 'en' ? 'SSW (i) residents, every six months' : lang === 'zh' ? '特定技能1号在留人数，每半年' : '特定技能1号の在留者数、半年ごと'}）</div>
+                              <HeadcountChart series={r.人数} cap={r.上限} lang={lang} />
+                            </>
+                          ) : (
+                            <>
+                              <div className="text-xs text-slate-500">{t(r.項目)}（{t(r.単位)}）</div>
+                              <TrendChart series={r.推移 as [string, number][]} outlook={r.見込} lang={lang} prelim={!!r.速報日} />
+                            </>
+                          )}
                           {r.速報日 && (
                             <div className="mt-1 text-[11px] text-slate-500">
                               {lang === 'en'
