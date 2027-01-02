@@ -1,5 +1,6 @@
 // ギバ通信 ミニ便（2027年1月4日）本文（en）
 import TeitenTable from '@/components/tsushin/TeitenTable';
+import ZoomImage from '@/components/tsushin/ZoomImage';
 import { P, Part } from '@/components/tsushin/parts';
 import { TeitenRow } from '@/tsushin/calc';
 import teitenData from './teiten.json';
@@ -19,7 +20,7 @@ export default function Content() {
     <>
       <Part>Hata’s notes</Part>
       <section className="sm:flex sm:items-start sm:gap-4">
-        <img src="/images/tsushin/hata.png" alt="Takuya Hata" width={88} height={88} className="h-16 w-16 shrink-0 rounded-full sm:mt-3 sm:h-[88px] sm:w-[88px]" />
+        <img src="/images/tsushin/2027-01-mini/logo-mark.png" alt="JCS Giba" width={88} height={88} className="h-16 w-16 shrink-0 rounded-full border border-slate-200 bg-white sm:mt-3 sm:h-[88px] sm:w-[88px]" />
         <div>
           <P>With warm wishes for the new year.</P>
           <P>For my first note of the year, I’d like to share where our company name comes from — something I am often asked about.</P>
@@ -28,10 +29,16 @@ export default function Content() {
           <P>Starting a business on my own, I wanted a firm core for how I act and think, so I put these two ideas into the company name.</P>
           <P>Last year, at the age of 50, I started this company. I am grateful every day for the relationships I have built so far and for the new ones still to come, and this year I want to give back to everyone who has helped me along the way.</P>
           <P>I look forward to working with you again this year.</P>
-          <figure className="my-6 max-w-[320px]">
-            <img src="/images/tsushin/2027-01-mini/logo.jpg" alt="The JCS Giba logo" className="h-auto w-full rounded-xl border border-slate-100" />
-            <figcaption className="mt-2 text-xs text-slate-500">The JCS Giba logo</figcaption>
-          </figure>
+          <div className="my-6 grid max-w-[640px] grid-cols-1 gap-4 sm:grid-cols-[1fr_1.4fr] sm:items-start">
+            <figure>
+              <img src="/images/tsushin/2027-01-mini/logo.jpg" alt="The JCS Giba logo" className="h-auto w-full rounded-xl border border-slate-100" />
+              <figcaption className="mt-2 text-xs text-slate-500">The JCS Giba logo</figcaption>
+            </figure>
+            <figure>
+              <ZoomImage src="/images/tsushin/2027-01-mini/nenga-s.jpg" full="/images/tsushin/2027-01-mini/nenga.jpg" alt="Our 2027 New Year card" closeLabel="Close" />
+              <figcaption className="mt-2 text-xs text-slate-500">Our 2027 New Year card (Tap to enlarge)</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 

@@ -1,5 +1,6 @@
 // ギバ通信 ミニ便（2027年1月4日）本文（ja）
 import TeitenTable from '@/components/tsushin/TeitenTable';
+import ZoomImage from '@/components/tsushin/ZoomImage';
 import { P, Part } from '@/components/tsushin/parts';
 import { TeitenRow } from '@/tsushin/calc';
 import teitenData from './teiten.json';
@@ -19,7 +20,7 @@ export default function Content() {
     <>
       <Part>畑のつぶやき</Part>
       <section className="sm:flex sm:items-start sm:gap-4">
-        <img src="/images/tsushin/hata.png" alt="畑 拓也" width={88} height={88} className="h-16 w-16 shrink-0 rounded-full sm:mt-3 sm:h-[88px] sm:w-[88px]" />
+        <img src="/images/tsushin/2027-01-mini/logo-mark.png" alt="合同会社JCSギバ" width={88} height={88} className="h-16 w-16 shrink-0 rounded-full border border-slate-200 bg-white sm:mt-3 sm:h-[88px] sm:w-[88px]" />
         <div>
           <P>謹んで新年のご挨拶を申し上げます。</P>
           <P>年の初めのつぶやきとして、以前からたびたびご質問をいただいております、社名の由来をお話しさせてください。</P>
@@ -28,10 +29,16 @@ export default function Content() {
           <P>一人で起業するにあたって、行動や考え方の芯を、自分の中にしっかり持っておきたくて、この二つを社名にしました。</P>
           <P>昨年、50歳を機に起業しました。これまでのご縁、これから新しく生まれるご縁に日々感謝しながら、お世話になった皆さまに恩返しをしていく一年にしたいと思います。</P>
           <P>本年もどうぞよろしくお願いいたします。</P>
-          <figure className="my-6 max-w-[320px]">
-            <img src="/images/tsushin/2027-01-mini/logo.jpg" alt="合同会社JCSギバのロゴ" className="h-auto w-full rounded-xl border border-slate-100" />
-            <figcaption className="mt-2 text-xs text-slate-500">合同会社JCSギバのロゴ</figcaption>
-          </figure>
+          <div className="my-6 grid max-w-[640px] grid-cols-1 gap-4 sm:grid-cols-[1fr_1.4fr] sm:items-start">
+            <figure>
+              <img src="/images/tsushin/2027-01-mini/logo.jpg" alt="合同会社JCSギバのロゴ" className="h-auto w-full rounded-xl border border-slate-100" />
+              <figcaption className="mt-2 text-xs text-slate-500">合同会社JCSギバのロゴ</figcaption>
+            </figure>
+            <figure>
+              <ZoomImage src="/images/tsushin/2027-01-mini/nenga-s.jpg" full="/images/tsushin/2027-01-mini/nenga.jpg" alt="2027年の年賀状" closeLabel="閉じる" />
+              <figcaption className="mt-2 text-xs text-slate-500">2027年の年賀状（押すと拡大します）</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
