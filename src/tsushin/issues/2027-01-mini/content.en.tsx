@@ -9,7 +9,7 @@ const teiten = teitenData as TeitenRow[];
 export const sources = [
   'MAFF poultry market reports and wholesale meat market survey (Tokyo); Ministry of Finance trade statistics',
   'Japan Association of Refrigerated Warehouses: occupancy and inventory in 12 major cities',
-  'IMF primary commodity prices; exchange rates (FRED, Federal Reserve Bank of St. Louis)',
+  'IMF primary commodity prices; exchange rates (FRED, Federal Reserve Bank of St. Louis; December is a preliminary figure converted from ECB reference rates)',
   'Supermarket sales statistics (Japan Supermarket Association and others); MIC Family Income and Expenditure Survey',
   'Immigration Services Agency: acceptance of Specified Skilled Workers',
 ];
