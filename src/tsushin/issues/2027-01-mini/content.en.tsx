@@ -20,7 +20,7 @@ export default function Content() {
     <>
       <Part>Hata’s notes</Part>
       <section className="sm:flex sm:items-start sm:gap-4">
-        <img src="/images/tsushin/2027-01-mini/logo-mark.png" alt="JCS Giba" width={88} height={88} className="h-16 w-16 shrink-0 rounded-full border border-slate-200 bg-white sm:mt-3 sm:h-[88px] sm:w-[88px]" />
+        <img src="/images/tsushin/hata.png" alt="Takuya Hata" width={88} height={88} className="h-16 w-16 shrink-0 rounded-full sm:mt-3 sm:h-[88px] sm:w-[88px]" />
         <div>
           <P>With warm wishes for the new year.</P>
           <P>For my first note of the year, I’d like to share where our company name comes from — something I am often asked about.</P>
@@ -36,7 +36,6 @@ export default function Content() {
             </figure>
             <figure>
               <ZoomImage src="/images/tsushin/2027-01-mini/nenga-s.jpg" full="/images/tsushin/2027-01-mini/nenga.jpg" alt="Our 2027 New Year card" closeLabel="Close" />
-              <figcaption className="mt-2 text-xs text-slate-500">Our 2027 New Year card (Tap to enlarge)</figcaption>
             </figure>
           </div>
         </div>

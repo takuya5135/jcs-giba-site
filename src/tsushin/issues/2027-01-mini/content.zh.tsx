@@ -20,7 +20,7 @@ export default function Content() {
     <>
       <Part>畑的随笔</Part>
       <section className="sm:flex sm:items-start sm:gap-4">
-        <img src="/images/tsushin/2027-01-mini/logo-mark.png" alt="JCS Giba 合同会社" width={88} height={88} className="h-16 w-16 shrink-0 rounded-full border border-slate-200 bg-white sm:mt-3 sm:h-[88px] sm:w-[88px]" />
+        <img src="/images/tsushin/hata.png" alt="畑 拓也" width={88} height={88} className="h-16 w-16 shrink-0 rounded-full sm:mt-3 sm:h-[88px] sm:w-[88px]" />
         <div>
           <P>谨向各位致以新年的问候。</P>
           <P>作为新年的第一篇随笔，想借此机会谈一谈经常有人问起的公司名称的由来。</P>
@@ -36,7 +36,6 @@ export default function Content() {
             </figure>
             <figure>
               <ZoomImage src="/images/tsushin/2027-01-mini/nenga-s.jpg" full="/images/tsushin/2027-01-mini/nenga.jpg" alt="2027年贺年卡" closeLabel="关闭" />
-              <figcaption className="mt-2 text-xs text-slate-500">2027年贺年卡（点击可放大）</figcaption>
             </figure>
           </div>
         </div>
